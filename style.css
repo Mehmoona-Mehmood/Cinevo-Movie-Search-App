@@ -1,0 +1,659 @@
+/* ---------- Colors: deep violet + purple/pink gradient (change here, whole app changes) ---------- */
+:root {
+  --bg: #0f0620;
+  --surface: #1a0d38;
+  --surface-light: #271552;
+  --border: #3b2475;
+  --text: #f4efff;
+  --muted: #a99cc9;
+  --violet: #7c3aed;
+  --pink: #d946ef;
+  --gold: #fbbf24;
+  /* the gradient used on buttons and the logo */
+  --gradient: linear-gradient(90deg, #7c3aed, #d946ef);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(160deg, #1c0b48 0%, #0f0620 50%, #160830 100%) fixed;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* JS adds / removes this class to show or hide things */
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15, 6, 32, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--gradient);
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.tab {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--pink);
+}
+
+.icon-btn {
+  display: flex;
+  padding: 8px;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-radius: 50%;
+}
+
+.icon-btn:hover {
+  color: var(--pink);
+  background: var(--surface-light);
+}
+
+/* Search bar: hidden until JS adds the "open" class */
+.search-form {
+  display: none;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 14px;
+}
+
+.search-form.open {
+  display: flex;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.search-btn {
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--gradient);
+  border: none;
+  border-radius: 8px;
+}
+
+.search-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- Page layout ---------- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.sample-note {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--gold);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.empty-text {
+  color: var(--muted);
+}
+
+/* ---------- Loading + message ---------- */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--pink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.message {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  color: #ffb3c1;
+  background: rgba(255, 70, 110, 0.12);
+  border: 1px solid rgba(255, 70, 110, 0.45);
+  border-left: 5px solid #ff4670;
+  border-radius: 8px;
+}
+
+/* ---------- Big banner (hero) ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 380px;
+  padding: 40px 48px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+/* The poster is used as a blurred background picture */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(32px) brightness(0.45);
+  transform: scale(1.2);
+}
+
+.hero-content,
+.hero-poster {
+  position: relative; /* so they stay above the background picture */
+}
+
+.hero-content {
+  max-width: 560px;
+}
+
+.hero-content h2 {
+  font-size: 3.2rem;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.hero-meta {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.hero-plot {
+  margin-top: 14px;
+  font-size: 1.05rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.big-btn {
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.main-btn {
+  color: #fff;
+  background: var(--gradient);
+}
+
+.main-btn:hover {
+  filter: brightness(1.15);
+}
+
+.ghost-btn {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ghost-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ghost-btn:disabled {
+  color: var(--gold);
+  cursor: default;
+}
+
+.hero-poster {
+  width: 200px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Rows (horizontal scroll) ---------- */
+.row {
+  margin-top: 34px;
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.row-title {
+  font-size: 1.25rem;
+}
+
+.row-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrow-btn {
+  width: 34px;
+  height: 34px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--text);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.arrow-btn:hover {
+  border-color: var(--pink);
+}
+
+.row-list {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.row-list .card {
+  flex: 0 0 165px;
+}
+
+/* ---------- Movie grid (search results + watchlist) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+}
+
+.poster-box {
+  aspect-ratio: 2 / 3;
+  background: var(--surface-light);
+}
+
+.poster-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Shown when the poster is "N/A" */
+.poster-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface-light);
+}
+
+.poster-placeholder .icon {
+  font-size: 2.4rem;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.card-meta {
+  margin: 2px 0 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.card-meta .type {
+  text-transform: capitalize;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.btn {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.btn-add {
+  flex: 1.7; /* a bit wider than the Details button */
+  color: #fff;
+  background: var(--gradient);
+}
+
+.btn-add:hover {
+  filter: brightness(1.15);
+}
+
+.btn-add:disabled {
+  color: var(--gold);
+  background: var(--surface-light);
+  filter: none;
+  cursor: default;
+}
+
+.btn-details {
+  color: var(--text);
+  background: none;
+  border-color: var(--border);
+}
+
+.btn-details:hover {
+  border-color: var(--pink);
+}
+
+.btn-remove {
+  color: var(--muted);
+  background: none;
+  border-color: var(--border);
+}
+
+.btn-remove:hover {
+  color: #ffb3c1;
+  border-color: #ff4670;
+}
+
+/* ---------- Details popup ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 2, 20, 0.85);
+}
+
+.modal-box {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+.modal-poster {
+  width: 220px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.modal-info h2 {
+  font-size: 1.6rem;
+  padding-right: 28px;
+}
+
+.modal-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.modal-rating {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.modal-plot {
+  margin-top: 12px;
+}
+
+.modal-director {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  /* Search icon stays on the first line, tabs move to the second line */
+  .logo {
+    flex: 1;
+  }
+
+  .tabs {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+
+  .tab {
+    white-space: nowrap;
+    padding: 8px 10px;
+  }
+
+  .search-form {
+    padding: 0 16px 12px;
+  }
+
+  .container {
+    padding: 16px 16px 50px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 28px 22px;
+  }
+
+  .hero-poster {
+    display: none;
+  }
+
+  .hero-content h2 {
+    font-size: 2.1rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .row-list .card {
+    flex: 0 0 140px;
+  }
+
+  .row-arrows {
+    display: none;
+  }
+
+  .modal-box {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-poster {
+    width: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 3s;
+  }
+}

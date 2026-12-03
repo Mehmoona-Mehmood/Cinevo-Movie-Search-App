@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinevo - Movies & Series</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header: logo + tabs + search icon ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">CINEVO</span>
+      </div>
+
+      <!-- Tabs: they switch between the 3 sections -->
+      <nav class="tabs">
+        <button id="tab-home" class="tab active" type="button">Home</button>
+        <button id="tab-search" class="tab" type="button">Search Results</button>
+        <button id="tab-watchlist" class="tab" type="button">
+          My Watchlist (<span id="watch-count">0</span>)
+        </button>
+      </nav>
+
+      <!-- Search icon (click it to open / close the search bar) -->
+      <button id="search-toggle" class="icon-btn" type="button" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search bar (hidden until the icon is clicked) -->
+    <form id="search-form" class="search-form">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search movies or series..."
+        autocomplete="off"
+      >
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </header>
+
+  <main class="container">
+
+    <!-- Small note shown only when no API key is set -->
+    <p id="sample-note" class="sample-note hidden">
+      Sample mode: add your free OMDb API key in script.js to see real movies.
+    </p>
+
+    <!-- Loading spinner -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Loading movies...</span>
+    </div>
+
+    <!-- Error / info message -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- ===== Section 1: Home (big banner + rows of movies) ===== -->
+    <section id="home-section">
+
+      <div id="hero" class="hero hidden">
+        <img id="hero-bg" class="hero-bg" src="" alt="">
+        <div class="hero-content">
+          <h2 id="hero-title"></h2>
+          <p id="hero-meta" class="hero-meta"></p>
+          <p id="hero-plot" class="hero-plot"></p>
+          <div class="hero-buttons">
+            <button id="hero-details" class="big-btn main-btn" type="button">▶ View Details</button>
+            <button id="hero-add" class="big-btn ghost-btn" type="button">+ Watchlist</button>
+          </div>
+        </div>
+        <div id="hero-poster" class="hero-poster"></div>
+      </div>
+
+      <!-- The rows (Trending Now, etc.) are created from JavaScript -->
+      <div id="rows"></div>
+    </section>
+
+    <!-- ===== Section 2: Search Results ===== -->
+    <section id="search-section" class="hidden">
+      <h2 id="results-title" class="section-title">Search Results</h2>
+      <p id="results-hint" class="empty-text">Click the search icon at the top and type a movie name.</p>
+      <div id="results-grid" class="grid"></div>
+    </section>
+
+    <!-- ===== Section 3: My Watchlist ===== -->
+    <section id="watchlist-section" class="hidden">
+      <h2 class="section-title">My Watchlist</h2>
+      <p id="watchlist-empty" class="empty-text hidden">
+        Your watchlist is empty. Tap "+ Watchlist" on any movie to save it here.
+      </p>
+      <div id="watchlist-grid" class="grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== Details popup (modal) ===== -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" type="button">&times;</button>
+      <div id="modal-poster" class="modal-poster"></div>
+      <div class="modal-info">
+        <h2 id="modal-title"></h2>
+        <p id="modal-meta" class="modal-meta"></p>
+        <p id="modal-rating" class="modal-rating"></p>
+        <p id="modal-plot" class="modal-plot"></p>
+        <p id="modal-director" class="modal-director"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
